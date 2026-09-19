@@ -6,7 +6,7 @@ import { handlerReadiness } from "./api/readiness.js";
 import { handlerMetrics } from "./api/metrics.js";
 import { handlerReset } from "./api/reset.js";
 import { errorMiddleWare, middlewareLogResponse, middlewareMetricsInc, } from "./api/middleware.js";
-import { handlerChirpsCreate, handlerChirpsDelete, handlerChirpsGet, handlerChirpsRetrieve, } from "./api/chirps.js";
+import { handlerPoopsCreate, handlerPoopsDelete, handlerPoopsGet, handlerPoopsRetrieve, } from "./api/poops.js";
 import { config } from "./config.js";
 import { handlerUsersCreate, handlerUsersUpdate } from "./api/users.js";
 import { handlerLogin, handlerRefresh, handlerRevoke } from "./api/auth.js";
@@ -44,18 +44,18 @@ app.post("/api/refresh", (req, res, next) => {
 app.post("/api/revoke", (req, res, next) => {
     Promise.resolve(handlerRevoke(req, res)).catch(next);
 });
-// chirps
-app.post("/api/chirps", (req, res, next) => {
-    Promise.resolve(handlerChirpsCreate(req, res)).catch(next);
+// poops
+app.post("/api/poops", (req, res, next) => {
+    Promise.resolve(handlerPoopsCreate(req, res)).catch(next);
 });
-app.get("/api/chirps", (req, res, next) => {
-    Promise.resolve(handlerChirpsRetrieve(req, res)).catch(next);
+app.get("/api/poops", (req, res, next) => {
+    Promise.resolve(handlerPoopsRetrieve(req, res)).catch(next);
 });
-app.get("/api/chirps/:chirpId", (req, res, next) => {
-    Promise.resolve(handlerChirpsGet(req, res)).catch(next);
+app.get("/api/poops/:poopId", (req, res, next) => {
+    Promise.resolve(handlerPoopsGet(req, res)).catch(next);
 });
-app.delete("/api/chirps/:chirpId", (req, res, next) => {
-    Promise.resolve(handlerChirpsDelete(req, res)).catch(next);
+app.delete("/api/poops/:poopId", (req, res, next) => {
+    Promise.resolve(handlerPoopsDelete(req, res)).catch(next);
 });
 // webhook
 app.post("/api/polka/webhooks", (req, res, next) => {

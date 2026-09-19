@@ -43,6 +43,13 @@
       "when": 1786820539231,
       "tag": "0005_grey_tarot",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1789787292424,
+      "tag": "0006_breezy_blackheart",
+      "breakpoints": true
     }
   ]
 }

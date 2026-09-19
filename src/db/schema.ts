@@ -19,7 +19,7 @@ export const users = pgTable("users", {
 
 export type NewUser = typeof users.$inferInsert;
 
-export const chirps = pgTable("chirps", {
+export const poops = pgTable("poops", {
   id: uuid("id").primaryKey().defaultRandom(),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at")
@@ -32,7 +32,7 @@ export const chirps = pgTable("chirps", {
     .notNull(),
 });
 
-export type NewChirp = typeof chirps.$inferInsert;
+export type NewPoop = typeof poops.$inferInsert;
 
 
 export const refreshTokens = pgTable("refresh_tokens", {
