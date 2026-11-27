@@ -113,7 +113,7 @@ The list endpoint accepts `authorId` and `sort=desc` query parameters:
 GET /api/poops?authorId=<user-id>&sort=desc
 ```
 
-## Project structure
+## Project structure 
 
 - `src/index.ts` - Express application and route registration
 - `src/api/` - HTTP handlers and middleware
