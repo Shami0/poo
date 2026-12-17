@@ -1,11 +1,12 @@
-import { defineConfig } from "drizzle-kit";
-import { config } from "./src/config";
+// If using dotenv, standard config() won't crash when .env is missing:
+import 'dotenv/config';
+import { defineConfig } from 'drizzle-kit';
 
 export default defineConfig({
-  schema: "./src/db/schema.ts",
-  out: "./src/db/migrations",
-  dialect: "postgresql",
+  schema: './src/db/schema.ts',
+  out: './drizzle',
+  dialect: 'postgresql',
   dbCredentials: {
-    url: config.db.url,
+    url: process.env.DATABASE_URL!,
   },
 });
